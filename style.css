@@ -14,6 +14,7 @@
   --surface-alt: #ebeff4;   /* tiles, chips */
   --rule: #d9dde3;          /* borders */
   --white: #ffffff;
+  --tint: #eaf3fc;
   --radius: 6px;
   --font: Helvetica, "Proxima Nova", Montserrat, Arial, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -193,6 +194,36 @@ button, input, select, textarea { font: inherit; color: inherit; }
     width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
     background: #fff; color: #0f172a; font-size: 1.6rem; line-height: 1; padding: 0;
   }
+
+/* ---------- pillier ---------- */
+.band { padding: 88px 24px; }
+    .band.tinted { background: var(--tint); }
+
+    .row {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .row.flip .photo { order: -1; }
+
+    .eyebrow {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.28);
+    }
+    .band.tinted { background: var(--tint); }
 /* ---------- Schedule (CSS-only filters) ---------- */
 .sched-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .sched-head .h2 { max-width: 520px; }
@@ -376,6 +407,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
     .ms-card { flex-basis: 82vw; border-radius: 14px; }
     .ms-arrow { display: none; }
     .ms-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .band { padding: 56px 20px; }
+      .row { grid-template-columns: 1fr; gap: 32px; }
+      .row.flip .photo { order: 0; }
+      .photo { order: 2; }
+      .row.flip .photo { order: 2; }
+      p { font-size: 1.05rem; line-height: 1.85; }
 }
 @media (max-width: 640px) {
   .topbar-left span:not(.pill-city), .topbar .mail { display: none; }
