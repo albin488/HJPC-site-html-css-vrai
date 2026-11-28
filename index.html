@@ -82,16 +82,17 @@
     </aside>
   </div>
 </section>
-<section class="messages">
-  <div class="carousel">
-      <button class="arrow prev" aria-label="Previous" disabled>
-        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
-      </button>
-      <button class="arrow next" aria-label="Next">
-        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-      <div class="track" id="track"></div>
-    </div>
+<section class="ms-section" id="ms-messages">
+ 
+  <div class="ms-carousel">
+    <button type="button" class="ms-arrow ms-prev" aria-label="Previous" disabled>
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="ms-arrow ms-next" aria-label="Next">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="ms-track" id="ms-track"></div>
+  </div>
 </section>
 <!-- ===== Schedule ===== -->
 <section class="section" id="schedule">
@@ -419,68 +420,81 @@
   </div>
 </div>
 <script>
-    const VIDEOS = [
-      "COz0-s9frHg",
-      "d0ndwvNcvBs",
-      "wDjInxYHm0I",
-      "AtvoRgYFwIw"
-    ];
+(function () {
+  var VIDEOS = ["COz0-s9frHg", "d0ndwvNcvBs", "wDjInxYHm0I", "AtvoRgYFwIw"];
 
-    const track = document.getElementById("track");
-    const prev = document.querySelector(".prev");
-    const next = document.querySelector(".next");
-    const modal = document.getElementById("modal");
-    const player = document.getElementById("player");
+  var root  = document.getElementById("ms-messages");
+  var track = document.getElementById("ms-track");
+  if (!root || !track) return;
+  var prev = root.querySelector(".ms-prev");
+  var next = root.querySelector(".ms-next");
 
-    VIDEOS.forEach((id, i) => {
-      const card = document.createElement("button");
-      card.className = "card";
-      card.setAttribute("aria-label", "Play video " + (i + 1));
-      const img = document.createElement("img");
-      img.alt = "";
-      img.loading = "lazy";
-      img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-      // maxres n'existe pas toujours : repli sur hqdefault
-      img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
-      card.appendChild(img);
-      card.insertAdjacentHTML("beforeend",
-        '<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>');
-      card.addEventListener("click", () => openVideo(id));
-      track.appendChild(card);
-    });
+  /* --- Fenêtre vidéo : créée ici, donc impossible de l'oublier dans le HTML --- */
+  var modal = document.createElement("div");
+  modal.className = "ms-modal";
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML =
+    '<div class="ms-player">' +
+      '<button type="button" class="ms-close" aria-label="Close">&times;</button>' +
+    '</div>';
+  document.body.appendChild(modal);
+  var player = modal.querySelector(".ms-player");
 
-    function step() {
-      const card = track.querySelector(".card");
-      return card.getBoundingClientRect().width + 36;
-    }
-    function updateArrows() {
-      prev.disabled = track.scrollLeft <= 4;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    }
-    prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
-    next.addEventListener("click", () => track.scrollBy({ left: step() }));
-    track.addEventListener("scroll", updateArrows, { passive: true });
-    window.addEventListener("resize", updateArrows);
-    updateArrows();
+  function openVideo(id) {
+    var old = player.querySelector("iframe");
+    if (old) old.remove();
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    f.title = "YouTube video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    player.appendChild(f);
+    modal.classList.add("ms-open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+  function closeVideo() {
+    modal.classList.remove("ms-open");
+    modal.setAttribute("aria-hidden", "true");
+    var f = player.querySelector("iframe");
+    if (f) f.remove();
+  }
+  modal.querySelector(".ms-close").addEventListener("click", closeVideo);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeVideo(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeVideo(); });
 
-    function openVideo(id) {
-      const f = document.createElement("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-      f.title = "YouTube video";
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true;
-      player.appendChild(f);
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-    }
-    function closeVideo() {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-      player.querySelector("iframe")?.remove();
-    }
-    document.getElementById("close").addEventListener("click", closeVideo);
-    modal.addEventListener("click", e => { if (e.target === modal) closeVideo(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
-  </script>
+  /* --- Cartes --- */
+  VIDEOS.forEach(function (id, i) {
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "ms-card";
+    card.setAttribute("aria-label", "Play video " + (i + 1));
+
+    var img = document.createElement("img");
+    img.alt = "";
+    img.loading = "lazy";
+    img.src = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+    img.onerror = function () { img.onerror = null; img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; };
+    card.appendChild(img);
+
+    card.insertAdjacentHTML("beforeend",
+      '<span class="ms-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>');
+
+    card.addEventListener("click", function () { openVideo(id); });
+    track.appendChild(card);
+  });
+
+  /* --- Flèches --- */
+  function step() { return track.querySelector(".ms-card").getBoundingClientRect().width + 36; }
+  function updateArrows() {
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  }
+  prev.addEventListener("click", function () { track.scrollBy({ left: -step() }); });
+  next.addEventListener("click", function () { track.scrollBy({ left: step() }); });
+  track.addEventListener("scroll", updateArrows, { passive: true });
+  window.addEventListener("resize", updateArrows);
+  updateArrows();
+})();
+</script>
+
 </body>
 </html>

@@ -118,70 +118,81 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stats { display: contents; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 16px; }
 .stats strong { display: block; font-size: 24px; font-weight: 400; line-height: 1.1; }
 .stats span { display: block; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,.7); }
-  .carousel { position: relative; margin-top: 56px; }
-    .track {
-      display: flex;
-      gap: 36px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding: 0 var(--pad) 28px;
-      scroll-padding-left: var(--pad);
-      scrollbar-width: none;
-    }
-    .track::-webkit-scrollbar { display: none; }
+ 
+/* ---------- Carrusel ---------- */
+.ms-viewall {
+    display: inline-flex; align-items: center; gap: 14px; margin-top: 28px;
+    font-size: 1.3rem; font-weight: 500; color: var(--ms-accent); text-decoration: none;
+  }
+  .ms-viewall svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+  .ms-viewall:hover svg { transform: translateX(5px); }
+.ms-carousel { position: relative; margin-top: 56px; }
+  .ms-track {
+    display: flex; gap: 36px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 8px var(--ms-pad) 28px; scroll-padding-left: var(--ms-pad);
+    scrollbar-width: none;
+  }
+  .ms-track::-webkit-scrollbar { display: none; }
 
-    .card {
-      flex: 0 0 min(800px, 43vw);
-      scroll-snap-align: start;
-      position: relative;
-      aspect-ratio: 16 / 9;
-      border: 0; padding: 0; cursor: pointer;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #1e293b;
-      box-shadow: 0 14px 32px -14px rgba(15, 23, 42, .35);
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -14px rgba(15, 23, 42, .45); }
-    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card .play {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.9);
-      width: 76px; height: 76px; border-radius: 50%;
-      background: rgba(255,255,255,.95);
-      display: grid; place-items: center;
-      opacity: 0; transition: opacity .2s ease, transform .2s ease;
-    }
-    .card:hover .play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    .play svg { width: 28px; height: 28px; fill: var(--accent); margin-left: 4px; }
+  .ms-card {
+    flex: 0 0 min(800px, 43vw);
+    scroll-snap-align: start;
+    position: relative; display: block;
+    aspect-ratio: 16 / 9;
+    margin: 0; padding: 0; border: 0; cursor: pointer;
+    border-radius: 18px; overflow: hidden;
+    background: #1e293b;
+    box-shadow: 0 14px 32px -14px rgba(15, 23, 42, .35);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+ .ms-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -14px rgba(15, 23, 42, .45); }
+  .ms-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ms-play {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(.9);
+    width: 76px; height: 76px; border-radius: 50%;
+    background: rgba(255,255,255,.95);
+    display: grid; place-items: center;
+    opacity: 0; transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+  }
+  .ms-card:hover .ms-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .ms-play svg { width: 28px; height: 28px; fill: var(--ms-accent); margin-left: 4px; }
 
-    .arrow {
-      position: absolute; top: calc(50% - 14px); transform: translateY(-50%);
-      width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
-      background: #fff; color: var(--ink);
-      box-shadow: 0 8px 22px rgba(15,23,42,.28);
-      display: grid; place-items: center; z-index: 2;
-      transition: background .2s ease, color .2s ease, opacity .2s ease;
-    }
-    .arrow:hover { background: var(--accent); color: #fff; }
-    .arrow[disabled] { opacity: 0; pointer-events: none; }
-    .arrow svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-    .prev { left: 18px; }
-    .next { right: 18px; }
-      .modal {
-      position: fixed; inset: 0; z-index: 50;
-      background: rgba(15, 23, 42, .82);
-      display: none; align-items: center; justify-content: center;
-      padding: 24px;
-    }
-    .modal.open { display: flex; }
-    .player { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; background: #000; border-radius: 16px; overflow: hidden; }
-    .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .close {
-      position: absolute; top: 18px; right: 22px;
-      width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
-      background: #fff; color: var(--ink); font-size: 1.6rem; line-height: 1;
-    }
+  .ms-arrow {
+    position: absolute; top: calc(50% - 10px); transform: translateY(-50%);
+    width: 52px; height: 52px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    background: #fff; color: var(--ms-ink);
+    box-shadow: 0 8px 22px rgba(15,23,42,.28);
+    display: grid; place-items: center; z-index: 2;
+    transition: background .2s ease, color .2s ease, opacity .2s ease;
+  }
+   .ms-arrow:hover { background: var(--ms-accent); color: #fff; }
+  .ms-arrow[disabled] { opacity: 0; pointer-events: none; }
+  .ms-arrow svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ms-prev { left: 18px; }
+  .ms-next { right: 18px; }
+
+
+  /* Fenêtre vidéo (ajoutée à <body> par le script) */
+  .ms-modal {
+    position: fixed; inset: 0; z-index: 2147483000;
+    background: rgba(15, 23, 42, .85);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px; box-sizing: border-box;
+  }
+  .ms-modal.ms-open { display: flex; }
+  .ms-player {
+    position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9;
+    background: #000; border-radius: 16px; overflow: hidden;
+  }
+  .ms-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ms-close {
+    position: absolute; top: 18px; right: 22px; z-index: 2147483001;
+    width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+    background: #fff; color: #0f172a; font-size: 1.6rem; line-height: 1; padding: 0;
+  }
 /* ---------- Schedule (CSS-only filters) ---------- */
 .sched-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .sched-head .h2 { max-width: 520px; }
@@ -360,11 +371,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .menu .nav a::after { display: none; }
   .menu .header-cta { margin-top: 16px; }
   .header .container { position: relative; }
-      .messages { padding: 48px 0 64px; }
-      .intro p, .view-all { font-size: 1.1rem; }
-      .track { gap: 16px; }
-      .card { flex-basis: 82vw; border-radius: 14px; }
-      .arrow { display: none; }
+    .ms-text, .ms-viewall { font-size: 1.1rem; }
+    .ms-track { gap: 16px; }
+    .ms-card { flex-basis: 82vw; border-radius: 14px; }
+    .ms-arrow { display: none; }
+    .ms-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 @media (max-width: 640px) {
   .topbar-left span:not(.pill-city), .topbar .mail { display: none; }
