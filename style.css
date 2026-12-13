@@ -4,10 +4,10 @@
    ========================================================= */
 
 :root {
-  --blue: #4b86f1;          /* primary: buttons, links, highlights */
-  --blue-dark: #3a72d9;
-  --navy: #1e3a5f;          /* sanctuary: hero, footer, player */
-  --navy-deep: #172f4e;
+  --blue: #7b2ac2;          /* primary: buttons, links, highlights */
+  --blue-dark: #7c3ad9;
+  --navy: #41156f;          /* sanctuary: hero, footer, player */
+  --navy-deep: #570aa0;
   --ink: #0b0d10;           /* main text */
   --muted: #5c646f;         /* secondary text */
   --surface: #f5f7fa;       /* alternate section background */
