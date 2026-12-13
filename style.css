@@ -95,7 +95,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
     linear-gradient(180deg, rgba(209, 215, 245, 0.39) 0%, rgba(49, 73, 209, 0.25) 40%, rgba(14, 18, 40, 0.801) 100%),
     url('Church.png');
   background-size: cover;
-  background-position: center;
   background-repeat: no-repeat;
 }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: var(--zigzag) repeat-x; background-size: 24px 16px; }
@@ -133,6 +132,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
     padding: 8px var(--ms-pad) 28px; scroll-padding-left: var(--ms-pad);
     scrollbar-width: none;
+    margin: 10px;
   }
   .ms-track::-webkit-scrollbar { display: none; }
 
